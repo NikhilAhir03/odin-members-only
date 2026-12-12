@@ -1,0 +1,23 @@
+<%- include("partials/header") %>
+<div class="form-page">
+  <h1>Join the club</h1>
+
+  <% if (currentUser.is_member) { %>
+    <p>You're already a member. <a href="/">See who wrote the messages.</a></p>
+  <% } else { %>
+    <p>Members can see who wrote every message. Enter the secret passcode to become one.</p>
+
+    <% if (error) { %>
+      <p class="errors" role="alert"><%= error %></p>
+    <% } %>
+
+    <form class="form" method="POST" action="/join">
+      <label for="passcode">Secret passcode</label>
+      <input type="password" id="passcode" name="passcode" autocomplete="off" required>
+      <button class="button" type="submit">Join</button>
+    </form>
+  <% } %>
+
+  <p class="hint">Want to look after the club? <a href="/admin">Become an admin</a> with the admin passcode.</p>
+</div>
+<%- include("partials/footer") %>

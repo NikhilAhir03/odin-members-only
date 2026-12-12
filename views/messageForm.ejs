@@ -1,0 +1,17 @@
+<%- include("partials/header") %>
+<div class="form-page">
+  <h1>New message</h1>
+
+  <%- include("partials/errors") %>
+
+  <form class="form" method="POST" action="/messages/new">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" maxlength="100" value="<%= values.title ?? '' %>" required>
+
+    <label for="text">Message</label>
+    <textarea id="text" name="text" rows="6" maxlength="2000" required><%= values.text ?? '' %></textarea>
+
+    <button class="button" type="submit">Post message</button>
+  </form>
+</div>
+<%- include("partials/footer") %>

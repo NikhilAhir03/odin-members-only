@@ -1,0 +1,21 @@
+<%- include("partials/header") %>
+<div class="form-page">
+  <h1>Become an admin</h1>
+
+  <% if (currentUser.is_admin) { %>
+    <p>You're already an admin. <a href="/">Back to the messages.</a></p>
+  <% } else { %>
+    <p>Admins can see everything and delete messages. Enter the admin passcode to become one.</p>
+
+    <% if (error) { %>
+      <p class="errors" role="alert"><%= error %></p>
+    <% } %>
+
+    <form class="form" method="POST" action="/admin">
+      <label for="passcode">Admin passcode</label>
+      <input type="password" id="passcode" name="passcode" autocomplete="off" required>
+      <button class="button" type="submit">Become an admin</button>
+    </form>
+  <% } %>
+</div>
+<%- include("partials/footer") %>

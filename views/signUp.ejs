@@ -1,0 +1,34 @@
+<%- include("partials/header") %>
+<div class="form-page">
+  <h1>Sign up</h1>
+
+  <%- include("partials/errors") %>
+
+  <form class="form" method="POST" action="/sign-up">
+    <div class="form-row">
+      <div>
+        <label for="firstName">First name</label>
+        <input type="text" id="firstName" name="firstName" maxlength="50" autocomplete="given-name" value="<%= values.firstName ?? '' %>" required>
+      </div>
+      <div>
+        <label for="lastName">Last name</label>
+        <input type="text" id="lastName" name="lastName" maxlength="50" autocomplete="family-name" value="<%= values.lastName ?? '' %>" required>
+      </div>
+    </div>
+
+    <label for="username">Email</label>
+    <input type="email" id="username" name="username" maxlength="255" autocomplete="email" value="<%= values.username ?? '' %>" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+    <p class="hint">At least 8 characters.</p>
+
+    <label for="confirmPassword">Confirm password</label>
+    <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+
+    <button class="button" type="submit">Create account</button>
+  </form>
+
+  <p>Already have an account? <a href="/log-in">Log in</a></p>
+</div>
+<%- include("partials/footer") %>

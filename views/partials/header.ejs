@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | The Clubhouse</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="/">The Clubhouse</a>
+      <nav>
+        <% if (currentUser) { %>
+          <span class="greeting">
+            Hi, <%= currentUser.first_name %>
+            <% if (currentUser.is_admin) { %>
+              <span class="badge">Admin</span>
+            <% } else if (currentUser.is_member) { %>
+              <span class="badge">Member</span>
+            <% } %>
+          </span>
+          <a href="/messages/new">New message</a>
+          <% if (!currentUser.is_member) { %>
+            <a href="/join">Join the club</a>
+          <% } %>
+          <form class="inline-form" method="POST" action="/log-out">
+            <button class="link-button" type="submit">Log out</button>
+          </form>
+        <% } else { %>
+          <a href="/log-in">Log in</a>
+          <a class="button" href="/sign-up">Sign up</a>
+        <% } %>
+      </nav>
+    </header>
+    <main>

@@ -1,0 +1,40 @@
+<%- include("partials/header") %>
+<section class="intro">
+  <h1>Messages</h1>
+  <% if (!currentUser) { %>
+    <p>Anyone can read the messages, but only members know who wrote them. <a href="/sign-up">Sign up</a> or <a href="/log-in">log in</a> to post your own.</p>
+  <% } else if (!currentUser.is_member) { %>
+    <p>You can post messages, but you can't see who wrote them yet. <a href="/join">Join the club</a> with the secret passcode to find out.</p>
+  <% } else { %>
+    <p>Welcome back, member! You can see who wrote every message.</p>
+  <% } %>
+</section>
+
+<% if (messages.length === 0) { %>
+  <p>There are no messages yet.</p>
+<% } %>
+
+<ul class="messages">
+  <% messages.forEach((message) => { %>
+    <li class="message">
+      <h2><%= message.title %></h2>
+      <p class="message-text"><%= message.text %></p>
+      <div class="message-footer">
+        <% if (currentUser && currentUser.is_member) { %>
+          <span class="author">
+            <%= message.first_name %> <%= message.last_name %> &middot;
+            <time datetime="<%= message.created_at.toISOString() %>"><%= formatDate(message.created_at) %></time>
+          </span>
+        <% } else { %>
+          <span class="author hidden-author">Written by a mystery member</span>
+        <% } %>
+        <% if (currentUser && currentUser.is_admin) { %>
+          <form method="POST" action="/messages/<%= message.id %>/delete">
+            <button class="delete-button" type="submit">Delete</button>
+          </form>
+        <% } %>
+      </div>
+    </li>
+  <% }) %>
+</ul>
+<%- include("partials/footer") %>
